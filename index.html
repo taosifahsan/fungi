@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang = en>
+    <head>
+        <meta charset="utf=8">
+        <meta name = "viewport" content = "width=device-width, initial-scale=1">
+        <title>Fungi</title>
+       <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" rel="stylesheet">
+        <link rel = "stylesheet" href = "style.css">
+    </head>
+    <body>
+        <div id = "stage">
+        <div id = "graph">
+            <div id = "ruler">
+                <canvas id = "canvas" width = 720 height = 720></canvas>
+            </div>
+            <audio id = "music" src = "gamelan.mp3" controls loop></audio>
+        </div>
+        <div id = "settings">
+            <label for = "speed">speed</label>
+            <input id = "speed" type = "range" min = "0.5" max = "6" step = "0.5" value = "3">
+            <output id = "speedValue"></output>
+
+            <label for = "trailLength">trail frames</label>
+            <input id = "trailLength" type = "range" min = "1" max = "15" step = "1" value = "5">
+            <output id = "trailLengthValue"></output>
+
+            <label for = "springStrength">spring strength</label>
+            <input id = "springStrength" type = "range" min = "0.01" max = "0.5" step = "0.01" value = "0.15">
+            <output id = "springStrengthValue"></output>
+
+            <label for = "springLength">spring length</label>
+            <input id = "springLength" type = "range" min = "0.3" max = "1.5" step = "0.01" value = "0.67">
+            <output id = "springLengthValue"></output>
+
+            <label for = "repelStrength">repel strength</label>
+            <input id = "repelStrength" type = "range" min = "50" max = "2000" step = "10" value = "560">
+            <output id = "repelStrengthValue"></output>
+
+            <label for = "repelRange">repel range</label>
+            <input id = "repelRange" type = "range" min = "1" max = "5" step = "0.1" value = "2.6">
+            <output id = "repelRangeValue"></output>
+
+            <label for = "drag">drag</label>
+            <input id = "drag" type = "range" min = "0.5" max = "10" step = "0.5" value = "4">
+            <output id = "dragValue"></output>
+
+            <label for = "alpha">source birth rate</label>
+            <input id = "alpha" type = "range" min = "0" max = "0.5" step = "0.01" value = "0.1">
+            <output id = "alphaValue"></output>
+
+            <label for = "beta">interaction rate</label>
+            <input id = "beta" type = "range" min = "0" max = "0.02" step = "0.0005" value = "0.004">
+            <output id = "betaValue"></output>
+
+            <label for = "gamma">sink death rate</label>
+            <input id = "gamma" type = "range" min = "0" max = "0.3" step = "0.01" value = "0.05">
+            <output id = "gammaValue"></output>
+
+            <label for = "lambda">arrival rate</label>
+            <input id = "lambda" type = "range" min = "0" max = "1" step = "0.01" value = "0.1">
+            <output id = "lambdaValue"></output>
+
+            <label for = "flowRate">flow rate</label>
+            <input id = "flowRate" type = "range" min = "1" max = "30" step = "1" value = "12">
+            <output id = "flowRateValue"></output>
+
+            <label for = "totalGas">total gas</label>
+            <input id = "totalGas" type = "range" min = "500" max = "10000" step = "100" value = "5000">
+            <output id = "totalGasValue"></output>
+
+            <label for = "choices">choices</label>
+            <input id = "choices" type = "range" min = "1" max = "16" step = "1" value = "4">
+            <output id = "choicesValue"></output>
+
+            <label for = "birthRule">birth rule</label>
+            <select id = "birthRule">
+                <option value = "uniform">uniform</option>
+                <option value = "pointBased" selected>point based</option>
+                <option value = "siteBased">site based</option>
+                <option value = "ratioBased">ratio based</option>
+            </select>
+
+            <label for = "deathRule">death rule</label>
+            <select id = "deathRule">
+                <option value = "uniform">uniform</option>
+                <option value = "pointBased">point based</option>
+                <option value = "siteBased">site based</option>
+                <option value = "ratioBased" selected>ratio based</option>
+            </select>
+
+            <div id = "toggles">
+                <label for = "fill">
+                    fill
+                    <input id = "fill" type = "checkbox">
+                </label>
+
+                <label for = "stroke">
+                    stroke
+                    <input id = "stroke" type = "checkbox" checked>
+                </label>
+            </div>
+
+        </div>
+        </div>
+        
+        <p>\n</p>
+        <script src ="https://cdn.jsdelivr.net/npm/d3@7"></script>
+        <script src = "grid.js"></script>
+        <script src = "chain.js"></script>
+        <script src = "sites.js"></script>
+        <script src = "fungi.js"></script>
+        <script src = "animate.js"></script>
+        <script src = "organism.js"></script>
+        <script src = "main.js"></script>
+    </body>
+</html>

@@ -1,0 +1,204 @@
+#canvas {
+   border: 1px solid #000000;
+   border-radius: 10px;
+   background-color: rgb(255, 214, 7);
+   background-size: cover;
+   display: block;
+}
+
+body {
+   min-height: 100vh;
+   background-color: rgb(255, 214, 7);
+   border-color: rgb(255, 214, 7);
+   color: rgb(255, 214, 7);
+   margin: 1;
+   justify-content: center;
+   align-items: center;
+   display: flex;
+   flex-direction: column;
+}
+#stage{
+   display: flex;
+   flex-direction: row;
+   align-items: flex-start;
+   gap: 24px;
+}
+#axes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    color: black;
+}
+
+#graph {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 12px;
+}
+
+#ruler{
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 24px;
+}
+
+audio{
+  color-scheme: light;
+}
+audio::-webkit-media-controls-enclosure{
+  background-color: #ffd60a;
+  border-radius: 0;
+}
+audio::-webkit-media-controls-panel{
+  background-color: #ffd60a;
+}
+audio::-webkit-media-controls-current-time-display,
+audio::-webkit-media-controls-time-remaining-display{
+  color: black;
+}
+
+.domain { display: none; }
+
+#settings {
+   display: grid;
+   grid-template-columns: auto 180px 60px;
+   gap: 4px 10px;
+   align-items: center;
+   margin-top: 12px;
+   color: black;
+   font-family: monospace;
+   font-size: 13px;
+}
+
+#settings input[type = "range"] {
+   accent-color: black;
+}
+
+#settings input[type = "checkbox"] {
+   accent-color: black;
+   width: 18px;
+   height: 18px;
+}
+
+#settings input[type = "range"] {
+   appearance: none;
+   background: transparent;
+   width: 180px;
+}
+
+#settings input[type = "range"]::-webkit-slider-runnable-track {
+   height: 2px;
+   background: black;
+}
+
+#settings input[type = "range"]::-webkit-slider-thumb {
+   appearance: none;
+   width: 14px;
+   height: 14px;
+   border-radius: 50%;
+   background: rgb(255, 214, 7);
+   border: 2px solid black;
+   margin-top: -6px;
+}
+
+#settings input[type = "range"]::-webkit-slider-thumb:hover {
+   background:
+      radial-gradient(circle at 32% 30%, white 0 7%, transparent 0%),
+      radial-gradient(circle at 32% 30%, rgb(255, 255, 255), transparent 30%),
+               black;
+      border: 0.5px solid black;
+}
+#settings input[type = "checkbox"] {
+   appearance: none;
+   width: 14px;
+   height: 14px;
+   border-radius: 50%;
+   border: 2px solid black;
+   background: rgb(255, 214, 7);
+   cursor: pointer;
+}
+
+#settings input[type = "checkbox"]:checked {
+   background:
+      radial-gradient(circle at 32% 30%, white 0 7%, transparent 0%),
+      radial-gradient(circle at 32% 30%, rgb(255, 255, 255), transparent 30%),
+      black;
+   border: 0.5px solid black;
+}
+
+#toggles {
+   grid-column: 1 / -1;
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+   gap: 24px;
+}
+
+#settings select {
+   grid-column: span 2;
+   justify-self: start;
+   width: 180px;
+   appearance: none;
+   background-color: black;
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E");
+   background-repeat: no-repeat;
+   background-position: right 10px center;
+   color: white;
+   font-family: monospace;
+   font-size: 13px;
+   border: none;
+   border-radius: 4px;
+   padding: 4px 28px 4px 8px;
+}
+
+#toggles label {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+}
+
+@media (max-width: 1100px) {
+   #stage {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      gap: 4px;
+   }
+
+   #graph {
+      width: 100%;
+   }
+
+   #ruler {
+      width: 100%;
+      max-width: 720px;
+   }
+
+   #canvas {
+      width: 100% !important;
+      height: auto !important;
+      box-sizing: border-box;
+   }
+
+   #settings {
+      grid-template-columns: auto 1fr 50px;
+      width: 100%;
+      max-width: 720px;
+      box-sizing: border-box;
+      padding: 0 4px;
+      margin-top: 0;
+   }
+
+   #settings input[type = "range"] {
+      width: 100%;
+   }
+
+   #settings select {
+      width: 100%;
+   }
+}

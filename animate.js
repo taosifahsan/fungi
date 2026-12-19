@@ -1,0 +1,188 @@
+class Animate{
+    constructor(canvas, fungi, zoomInRate = 0.02, zoomOutRate = 0.2){
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+
+        this.pixelRatio = window.devicePixelRatio || 1;
+        this.width = canvas.width;
+        this.height = canvas.height;
+        canvas.style.width = this.width + 'px';
+        canvas.style.height = this.height + 'px';
+        canvas.width = this.width * this.pixelRatio;
+        canvas.height = this.height * this.pixelRatio;
+
+        this.fungi = fungi;
+        this.viewFrame = {x: 0, y: 0, size: 1};
+        this.zoomInRate = zoomInRate;
+        this.zoomOutRate = zoomOutRate;
+        this.frames = [];
+        this.trailLength = 5;
+        this.fill = false;
+        this.stroke = true;
+
+        const svg = d3.select(canvas.parentElement).append('svg')
+            .attr('id', 'axes')
+            .attr('viewBox', `0 0 ${this.width} ${this.height}`);
+
+        this.xScale = d3.scaleLinear().range([0, this.width]);
+        this.yScale = d3.scaleLinear().range([this.height, 0]);
+        this.xAxis = svg.append('g').attr('transform', `translate(0, ${this.height})`);
+        this.yAxis = svg.append('g');
+
+        this.startScreen();
+        document.fonts.load('24px "Major Mono Display"').then(() => this.startScreen());
+    }
+
+    startScreen(){
+        this.ctx.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
+        this.ctx.clearRect(0, 0, this.width, this.height);
+
+        const centerX = this.width/2;
+        const centerY = this.height/2;
+
+        const bannerWidth = this.width/4;
+        const bannerHeight = this.height/4 * 1/2;
+
+        const bannerX = centerX - bannerWidth/2;
+        const bannerY = centerY - bannerHeight/2;
+        const bannerRadius = 10;
+
+        this.ctx.strokeStyle = 'rgb(0,0,0,0.3)';
+        this.ctx.lineWidth = 2;
+        this.ctx.beginPath();
+        this.ctx.roundRect(bannerX, bannerY, bannerWidth, bannerHeight, bannerRadius);
+        this.ctx.stroke();
+
+        const fontSize = this.width / 48;
+        this.ctx.fillStyle = 'black';
+        this.ctx.font = `${fontSize}px "Major Mono Display", monospace`;
+        this.ctx.textAlign = 'center';
+        this.ctx.textBaseline = 'middle';
+        this.ctx.fillText('click to grow fungi', centerX, bannerY + bannerHeight + 1.5 * fontSize);
+        this.ctx.lineWidth = 0.8;
+        this.ctx.strokeStyle = 'black';
+        this.ctx.strokeText('click to grow fungi', centerX, bannerY + bannerHeight + 1.5 * fontSize);
+
+        this.ctx.lineWidth = 7;
+
+        this.ctx.strokeStyle = 'rgb(0,0,0,0.1)';
+        this.ctx.fillStyle = 'rgb(0,0,0,1.0)';
+
+        const size = 0.4 * bannerHeight;
+        const topLeftX = centerX - size * 0.4,    topLeftY = centerY - size * 0.5;
+        const bottomLeftX = centerX - size * 0.4, bottomLeftY = centerY + size * 0.5;
+        const tipX = centerX + size * 0.5,        tipY = centerY;
+
+        this.ctx.beginPath();
+        this.ctx.moveTo((topLeftX + bottomLeftX) / 2, (topLeftY + bottomLeftY) / 2);
+        this.ctx.arcTo(bottomLeftX, bottomLeftY, tipX, tipY, bannerRadius/3);
+        this.ctx.arcTo(tipX, tipY, topLeftX, topLeftY, bannerRadius/3);
+        this.ctx.arcTo(topLeftX, topLeftY, bottomLeftX, bottomLeftY, bannerRadius/3);
+        this.ctx.closePath();
+        this.ctx.fill();
+        this.ctx.stroke();
+    }
+
+    setFrame(){
+        this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        const target = this.target();
+
+        const rate = target.size > this.viewFrame.size ? this.zoomOutRate : this.zoomInRate;
+
+        this.viewFrame.size += rate * (target.size - this.viewFrame.size);
+        this.viewFrame.x += this.zoomOutRate * (target.x - this.viewFrame.x);
+        this.viewFrame.y += this.zoomOutRate * (target.y - this.viewFrame.y);
+
+        const halfWidth = this.canvas.width/2;
+        const halfHeight = this.canvas.height/2;
+
+        const scaleX = halfWidth/this.viewFrame.size;
+        const scaleY = -halfHeight/this.viewFrame.size;
+
+        const shiftX = halfWidth - scaleX * this.viewFrame.x;
+        const shiftY = halfHeight - scaleY * this.viewFrame.y;
+        this.ctx.setTransform(scaleX, 0, 0, scaleY, shiftX, shiftY);
+
+        const view = this.viewFrame;
+        this.xScale.domain([view.x - view.size, view.x + view.size]);
+        this.yScale.domain([view.y - view.size, view.y + view.size]);
+        this.xAxis.call(d3.axisTop(this.xScale));
+        this.yAxis.call(d3.axisRight(this.yScale));
+    }
+
+    target(){
+        const fungi = this.fungi;
+        if(fungi.n == 0) return {x: 0, y: 0, size: 1};
+        const center = fungi.mean;
+        const size = 1.1 * fungi.viewSize;
+        return {x: center.x, y: center.y, size: size};
+    }
+
+    draw(){
+        const fungi = this.fungi;
+        this.ctx.lineJoin = 'round';
+        this.ctx.lineCap = 'round';
+
+        const path = new Path2D();
+        let i = 0;
+        const start = fungi.mid(fungi.chain.prev[0]);
+        path.moveTo(start.x, start.y);
+        for (let c = 0; c < fungi.n; c++) {
+            const middle = fungi.mid(i);
+            path.quadraticCurveTo(fungi.points[i].x, fungi.points[i].y, middle.x, middle.y);
+            i = fungi.chain.next[i];
+        }
+        path.closePath();
+
+        const frames = this.frames;
+
+        const stroke = this.stroke || !this.fill;
+
+        while (frames.length > this.trailLength) {
+            frames.shift();
+        }
+
+        const full = frames.length == this.trailLength;
+        for (let f = 0; f < frames.length; f++) {
+            const age = frames.length - f;
+            const fade = age / (this.trailLength + 1);
+            const alpha = 0.3 * Math.pow(1 - fade, 2);
+            const width = 0.5 * fungi.repelRadius * (1 + fade);
+            if (this.fill) {
+                this.ctx.fillStyle = `rgba(0,0,0,${alpha})`;
+                this.ctx.fill(frames[f]);
+            }
+            if (stroke) {
+                this.ctx.strokeStyle = `rgba(0,0,0,${alpha})`;
+                this.ctx.lineWidth = width;
+                this.ctx.stroke(frames[f]);
+            }
+            if (full && f > 0) {
+                frames[f - 1] = frames[f];
+            }
+        }
+
+        if (this.fill) {
+            this.ctx.fillStyle = 'black';
+            this.ctx.fill(path);
+        }
+        if (stroke) {
+            this.ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+            this.ctx.lineWidth = fungi.repelRadius;
+            this.ctx.stroke(path);
+
+            this.ctx.strokeStyle = 'rgba(0,0,0,0.9)';
+            this.ctx.lineWidth = 0.5 * fungi.repelRadius;
+            this.ctx.stroke(path);
+        }
+
+        if (full) {
+            frames[frames.length - 1] = path;
+        }
+        else {
+            frames.push(path);
+        }
+    }
+}
