@@ -29,6 +29,14 @@ class Animate{
         this.xAxis = svg.append('g').attr('transform', `translate(0, ${this.height})`);
         this.yAxis = svg.append('g');
 
+        this.playButton = {
+            centerX: this.width / 2,
+            centerY: this.height / 2,
+            width: this.width / 4,
+            height: this.height / 8,
+            radius: 10
+        };
+
         this.startScreen();
         document.fonts.load('24px "Major Mono Display"').then(() => this.startScreen());
     }
@@ -37,50 +45,77 @@ class Animate{
         this.ctx.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
         this.ctx.clearRect(0, 0, this.width, this.height);
 
-        const centerX = this.width/2;
-        const centerY = this.height/2;
+        this.drawPlayButton();
 
-        const bannerWidth = this.width/4;
-        const bannerHeight = this.height/4 * 1/2;
-
-        const bannerX = centerX - bannerWidth/2;
-        const bannerY = centerY - bannerHeight/2;
-        const bannerRadius = 10;
-
-        this.ctx.strokeStyle = 'rgb(0,0,0,0.3)';
-        this.ctx.lineWidth = 2;
-        this.ctx.beginPath();
-        this.ctx.roundRect(bannerX, bannerY, bannerWidth, bannerHeight, bannerRadius);
-        this.ctx.stroke();
-
+        const button = this.playButton;
         const fontSize = this.width / 48;
+        const textY = button.centerY + button.height / 2 + 1.5 * fontSize;
         this.ctx.fillStyle = 'black';
         this.ctx.font = `${fontSize}px "Major Mono Display", monospace`;
         this.ctx.textAlign = 'center';
         this.ctx.textBaseline = 'middle';
-        this.ctx.fillText('click to grow fungi', centerX, bannerY + bannerHeight + 1.5 * fontSize);
+        this.ctx.fillText('click to grow fungi', button.centerX, textY);
         this.ctx.lineWidth = 0.8;
         this.ctx.strokeStyle = 'black';
-        this.ctx.strokeText('click to grow fungi', centerX, bannerY + bannerHeight + 1.5 * fontSize);
+        this.ctx.strokeText('click to grow fungi', button.centerX, textY);
+    }
+
+    drawPlayButton(){
+        const button = this.playButton;
+        const left = button.centerX - button.width / 2;
+        const top = button.centerY - button.height / 2;
+
+        this.ctx.strokeStyle = 'rgb(0,0,0,0.3)';
+        this.ctx.lineWidth = 2;
+        this.ctx.beginPath();
+        this.ctx.roundRect(left, top, button.width, button.height, button.radius);
+        this.ctx.stroke();
+
+        const size = 0.4 * button.height;
+        const topLeftX = button.centerX - size * 0.4;
+        const topLeftY = button.centerY - size * 0.5;
+        const bottomLeftX = button.centerX - size * 0.4;
+        const bottomLeftY = button.centerY + size * 0.5;
+        const tipX = button.centerX + size * 0.5;
+        const tipY = button.centerY;
+        const tipRadius = button.radius / 3;
 
         this.ctx.lineWidth = 7;
-
         this.ctx.strokeStyle = 'rgb(0,0,0,0.1)';
         this.ctx.fillStyle = 'rgb(0,0,0,1.0)';
-
-        const size = 0.4 * bannerHeight;
-        const topLeftX = centerX - size * 0.4,    topLeftY = centerY - size * 0.5;
-        const bottomLeftX = centerX - size * 0.4, bottomLeftY = centerY + size * 0.5;
-        const tipX = centerX + size * 0.5,        tipY = centerY;
-
         this.ctx.beginPath();
         this.ctx.moveTo((topLeftX + bottomLeftX) / 2, (topLeftY + bottomLeftY) / 2);
-        this.ctx.arcTo(bottomLeftX, bottomLeftY, tipX, tipY, bannerRadius/3);
-        this.ctx.arcTo(tipX, tipY, topLeftX, topLeftY, bannerRadius/3);
-        this.ctx.arcTo(topLeftX, topLeftY, bottomLeftX, bottomLeftY, bannerRadius/3);
+        this.ctx.arcTo(bottomLeftX, bottomLeftY, tipX, tipY, tipRadius);
+        this.ctx.arcTo(tipX, tipY, topLeftX, topLeftY, tipRadius);
+        this.ctx.arcTo(topLeftX, topLeftY, bottomLeftX, bottomLeftY, tipRadius);
         this.ctx.closePath();
         this.ctx.fill();
         this.ctx.stroke();
+    }
+
+    screenToCanvas(xScreen, yScreen){
+        const box = this.canvas.getBoundingClientRect();
+        const fractionX = (xScreen - box.left) / box.width;
+        const fractionY = (yScreen - box.top) / box.height;
+        return {x: fractionX * this.width, y: fractionY * this.height};
+    }
+
+    insidePlayButton(xScreen, yScreen){
+        const point = this.screenToCanvas(xScreen, yScreen);
+        const button = this.playButton;
+        const dx = Math.abs(point.x - button.centerX);
+        const dy = Math.abs(point.y - button.centerY);
+        const cornerDx = dx - (button.width / 2 - button.radius);
+        const cornerDy = dy - (button.height / 2 - button.radius);
+        const inCornerSquare = cornerDx > 0 && cornerDy > 0;
+        const outsideCircle = cornerDx * cornerDx + cornerDy * cornerDy > button.radius * button.radius;
+        if (inCornerSquare && outsideCircle) {
+            return false;
+        }
+        if (dx > button.width / 2 || dy > button.height / 2) {
+            return false;
+        }
+        return true;
     }
 
     setFrame(){

@@ -6,12 +6,30 @@ let speed = 3;
 const music = document.getElementById("music");
 music.volume = 0.1;
 
-document.addEventListener('click', 
-    () => {
-            music.play()
-            requestAnimationFrame(frame)
-        },
-        { once: true });
+let started = false;
+let runSimulation = false;
+
+function startSimulation(){
+    if (!started) {
+        requestAnimationFrame(frame);
+        started = true;
+    }
+    runSimulation = true;
+}
+
+canvas.addEventListener('click', (event) => {
+    const inside = organism.animate.insidePlayButton(event.clientX, event.clientY);
+    if (inside && !started) {
+        startSimulation();
+        music.play();
+    }
+});
+
+music.addEventListener('play', startSimulation);
+
+music.addEventListener('pause', () => {
+    runSimulation = false;
+});
 
 const organism = new Organism(canvas);
 
@@ -65,15 +83,17 @@ let last = null;
 let owed = 0;
 function frame(now){
     if (last === null) last = now;
-    owed += Math.min((now - last) / 1000, 0.1) * speed;
+    const elapsed = Math.min((now - last) / 1000, 0.1);
     last = now;
 
-    while (owed >= dt) {
-        organism.step(dt);
-        owed -= dt;
+    if (runSimulation) {
+        owed += elapsed * speed;
+        while (owed >= dt) {
+            organism.step(dt);
+            owed -= dt;
+        }
+        organism.show();
     }
-
-    organism.show();
 
     requestAnimationFrame(frame);
 }
