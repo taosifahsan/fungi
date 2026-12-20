@@ -37,8 +37,10 @@ class Animate{
             radius: 10
         };
 
-        this.startScreen();
-        document.fonts.load('24px "Major Mono Display"').then(() => this.startScreen());
+        this.mouse = {
+            x: -1,
+            y: -1
+        };
     }
 
     startScreen(){
@@ -64,6 +66,14 @@ class Animate{
         const button = this.playButton;
         const left = button.centerX - button.width / 2;
         const top = button.centerY - button.height / 2;
+
+        const hover = this.insidePlayButton(this.mouse.x, this.mouse.y);
+        if (hover) {
+            this.ctx.fillStyle = 'rgba(0,0,0,0.08)';
+            this.ctx.beginPath();
+            this.ctx.roundRect(left, top, button.width, button.height, button.radius);
+            this.ctx.fill();
+        }
 
         this.ctx.strokeStyle = 'rgb(0,0,0,0.3)';
         this.ctx.lineWidth = 2;

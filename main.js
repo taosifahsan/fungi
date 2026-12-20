@@ -6,30 +6,50 @@ let speed = 3;
 const music = document.getElementById("music");
 music.volume = 0.1;
 
-let started = false;
 let runSimulation = false;
 
-function startSimulation(){
-    if (!started) {
-        requestAnimationFrame(frame);
-        started = true;
+function onPlayButtonClick(event){
+    const inside = organism.animate.insidePlayButton(event.clientX, event.clientY);
+    if (!inside) {
+        return;
     }
     runSimulation = true;
+    music.play();
 }
 
-canvas.addEventListener('click', (event) => {
-    const inside = organism.animate.insidePlayButton(event.clientX, event.clientY);
-    if (inside && !started) {
-        startSimulation();
-        music.play();
-    }
-});
+canvas.addEventListener('click', onPlayButtonClick);
 
-music.addEventListener('play', startSimulation);
+function onMouseMove(event){
+    organism.animate.mouse.x = event.clientX;
+    organism.animate.mouse.y = event.clientY;
+}
+
+canvas.addEventListener('mousemove', onMouseMove);
+
+function onMouseLeave(){
+    organism.animate.mouse.x = -1;
+    organism.animate.mouse.y = -1;
+}
+
+canvas.addEventListener('mouseleave', onMouseLeave);
+
+music.addEventListener('play', () => {
+    runSimulation = true;
+});
 
 music.addEventListener('pause', () => {
     runSimulation = false;
 });
+
+function startFrame(){
+    if (runSimulation) {
+        canvas.removeEventListener('click', onPlayButtonClick);
+        requestAnimationFrame(frame);
+        return;
+    }
+    organism.animate.startScreen();
+    requestAnimationFrame(startFrame);
+}
 
 const organism = new Organism(canvas);
 
@@ -97,3 +117,5 @@ function frame(now){
 
     requestAnimationFrame(frame);
 }
+
+requestAnimationFrame(startFrame);
