@@ -4,7 +4,7 @@ const dt = 0.02;
 let speed = 3;
 
 const music = document.getElementById("music");
-music.volume = 0.2;
+music.volume = 0.1;
 
 document.addEventListener('click', 
     () => {
