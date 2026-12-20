@@ -176,6 +176,7 @@ class Animate{
             this.ctx.strokeStyle = 'rgba(0,0,0,0.9)';
             this.ctx.lineWidth = 0.5 * fungi.repelRadius;
             this.ctx.stroke(path);
+        }
 
         if (full) {
             frames[frames.length - 1] = path;
