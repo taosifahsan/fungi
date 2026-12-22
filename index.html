@@ -17,11 +17,11 @@
         </div>
         <div id = "settings">
             <label for = "speed">speed</label>
-            <input id = "speed" type = "range" min = "0.5" max = "6" step = "0.5" value = "3">
+            <input id = "speed" type = "range" min = "0.5" max = "6" step = "0.5" value = "6">
             <output id = "speedValue"></output>
 
             <label for = "trailLength">trail frames</label>
-            <input id = "trailLength" type = "range" min = "1" max = "15" step = "1" value = "5">
+            <input id = "trailLength" type = "range" min = "1" max = "80" step = "1" value = "5">
             <output id = "trailLengthValue"></output>
 
             <label for = "springStrength">spring strength</label>
@@ -88,15 +88,15 @@
                 <option value = "ratioBased" selected>ratio based</option>
             </select>
 
-            <div id = "toggles">
-                <label for = "fill">
-                    fill
-                    <input id = "fill" type = "checkbox">
+            <div id = "looks">
+                <label>
+                    amoeba
+                    <input type = "radio" name = "look" value = "amoeba" checked>
                 </label>
 
-                <label for = "stroke">
-                    stroke
-                    <input id = "stroke" type = "checkbox" checked>
+                <label>
+                    fungi
+                    <input type = "radio" name = "look" value = "fungi">
                 </label>
             </div>
 

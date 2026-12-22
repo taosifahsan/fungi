@@ -79,12 +79,6 @@ audio::-webkit-media-controls-time-remaining-display{
    accent-color: black;
 }
 
-#settings input[type = "checkbox"] {
-   accent-color: black;
-   width: 18px;
-   height: 18px;
-}
-
 #settings input[type = "range"] {
    appearance: none;
    background: transparent;
@@ -113,30 +107,38 @@ audio::-webkit-media-controls-time-remaining-display{
                black;
       border: 0.5px solid black;
 }
-#settings input[type = "checkbox"] {
+#looks {
+   grid-column: 1 / -1;
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+   gap: 24px;
+}
+
+#looks label {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   cursor: pointer;
+}
+
+#settings input[type = "radio"] {
    appearance: none;
    width: 14px;
    height: 14px;
+   margin: 0;
    border-radius: 50%;
    border: 2px solid black;
    background: rgb(255, 214, 7);
    cursor: pointer;
 }
 
-#settings input[type = "checkbox"]:checked {
+#settings input[type = "radio"]:checked {
    background:
       radial-gradient(circle at 32% 30%, white 0 7%, transparent 0%),
       radial-gradient(circle at 32% 30%, rgb(255, 255, 255), transparent 30%),
       black;
    border: 0.5px solid black;
-}
-
-#toggles {
-   grid-column: 1 / -1;
-   display: flex;
-   flex-direction: row;
-   align-items: center;
-   gap: 24px;
 }
 
 #settings select {
@@ -154,12 +156,6 @@ audio::-webkit-media-controls-time-remaining-display{
    border: none;
    border-radius: 4px;
    padding: 4px 28px 4px 8px;
-}
-
-#toggles label {
-   display: flex;
-   align-items: center;
-   gap: 8px;
 }
 
 @media (max-width: 1100px) {

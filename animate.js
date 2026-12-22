@@ -17,8 +17,7 @@ class Animate{
         this.zoomOutRate = zoomOutRate;
         this.frames = [];
         this.trailLength = 5;
-        this.fill = false;
-        this.stroke = true;
+        this.look = 'amoeba';
 
         const svg = d3.select(canvas.parentElement).append('svg')
             .attr('id', 'axes')
@@ -60,6 +59,21 @@ class Animate{
         this.ctx.lineWidth = 0.8;
         this.ctx.strokeStyle = 'black';
         this.ctx.strokeText('click to grow fungi', button.centerX, textY);
+    }
+
+    drawAmoeba(path){
+        this.ctx.fillStyle = 'black';
+        this.ctx.fill(path);
+    }
+
+    drawFungi(path){
+        this.ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+        this.ctx.lineWidth = this.fungi.repelRadius;
+        this.ctx.stroke(path);
+
+        this.ctx.strokeStyle = 'rgba(0,0,0,0.9)';
+        this.ctx.lineWidth = 0.5 * this.fungi.repelRadius;
+        this.ctx.stroke(path);
     }
 
     drawPlayButton(){
@@ -183,8 +197,6 @@ class Animate{
 
         const frames = this.frames;
 
-        const stroke = this.stroke || !this.fill;
-
         while (frames.length > this.trailLength) {
             frames.shift();
         }
@@ -193,15 +205,15 @@ class Animate{
         for (let f = 0; f < frames.length; f++) {
             const age = frames.length - f;
             const fade = age / (this.trailLength + 1);
-            const alpha = 0.3 * Math.pow(1 - fade, 2);
-            const width = 0.5 * fungi.repelRadius * (1 + fade);
-            if (this.fill) {
+            if (this.look === 'amoeba') {
+                const alpha = 0.3 * Math.pow(1 - fade, 2);
                 this.ctx.fillStyle = `rgba(0,0,0,${alpha})`;
                 this.ctx.fill(frames[f]);
             }
-            if (stroke) {
+            else {
+                const alpha = 0.3 * Math.pow(1 - fade, 2);
                 this.ctx.strokeStyle = `rgba(0,0,0,${alpha})`;
-                this.ctx.lineWidth = width;
+                this.ctx.lineWidth = 0.5 * fungi.repelRadius * (1 + fade);
                 this.ctx.stroke(frames[f]);
             }
             if (full && f > 0) {
@@ -209,18 +221,11 @@ class Animate{
             }
         }
 
-        if (this.fill) {
-            this.ctx.fillStyle = 'black';
-            this.ctx.fill(path);
+        if (this.look === 'amoeba') {
+            this.drawAmoeba(path);
         }
-        if (stroke) {
-            this.ctx.strokeStyle = 'rgba(0,0,0,0.12)';
-            this.ctx.lineWidth = fungi.repelRadius;
-            this.ctx.stroke(path);
-
-            this.ctx.strokeStyle = 'rgba(0,0,0,0.9)';
-            this.ctx.lineWidth = 0.5 * fungi.repelRadius;
-            this.ctx.stroke(path);
+        else {
+            this.drawFungi(path);
         }
 
         if (full) {

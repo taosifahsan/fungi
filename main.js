@@ -1,7 +1,7 @@
 const canvas = document.getElementById("canvas");
 
 const dt = 0.02;
-let speed = 3;
+let speed = 6;
 
 const music = document.getElementById("music");
 music.volume = 0.1;
@@ -55,7 +55,7 @@ const organism = new Organism(canvas);
 
 const sitesSettings = ["alpha", "beta", "gamma", "lambda", "flowRate", "totalGas", "choices", "birthRule", "deathRule"];
 const fungiSettings = ["springStrength", "springLength", "repelStrength", "repelRange", "drag"];
-const animateSettings = ["trailLength", "fill", "stroke"];
+const animateSettings = ["trailLength"];
 
 function readSetting(id){
     const input = document.getElementById(id);
@@ -94,6 +94,9 @@ function readSettings(){
     }
     speed = readSetting("speed");
     showSetting("speed", speed);
+
+    const look = document.querySelector('input[name = "look"]:checked');
+    organism.animate.look = look.value;
 }
 
 readSettings();
