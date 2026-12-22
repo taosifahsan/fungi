@@ -97,6 +97,15 @@ function readSettings(){
 
     const look = document.querySelector('input[name = "look"]:checked');
     organism.animate.look = look.value;
+
+    const theme = document.querySelector('input[name = "theme"]:checked');
+    if (theme.value === "neon") {
+        document.body.classList.add("neon");
+    }
+    else {
+        document.body.classList.remove("neon");
+    }
+    organism.animate.theme = theme.value;
 }
 
 readSettings();

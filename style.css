@@ -1,16 +1,45 @@
+body {
+   --background: rgb(255, 214, 7);
+   --ink: black;
+   --text: black;
+   --menu: black;
+   --menuText: white;
+   --menuBorder: none;
+   --glow: none;
+   --textGlow: none;
+   --shine:
+      radial-gradient(circle at 32% 30%, white 0 7%, transparent 0%),
+      radial-gradient(circle at 32% 30%, rgb(255, 255, 255), transparent 30%);
+   --audioScheme: light;
+}
+
+body.neon {
+   --background: rgb(3, 6, 20);
+   --ink: rgb(0, 255, 255);
+   --text: rgb(210, 255, 255);
+   --menu: rgb(3, 6, 20);
+   --menuText: rgb(210, 255, 255);
+   --menuBorder: 1px solid rgb(0, 255, 255);
+   --glow: 0 0 8px rgb(0, 255, 255);
+   --textGlow: 0 0 6px rgb(0, 255, 255);
+   --shine: none;
+   --audioScheme: dark;
+}
+
 #canvas {
-   border: 1px solid #000000;
+   border: 1px solid var(--ink);
    border-radius: 10px;
-   background-color: rgb(255, 214, 7);
+   box-shadow: var(--glow);
+   background-color: var(--background);
    background-size: cover;
    display: block;
 }
 
 body {
    min-height: 100vh;
-   background-color: rgb(255, 214, 7);
-   border-color: rgb(255, 214, 7);
-   color: rgb(255, 214, 7);
+   background-color: var(--background);
+   border-color: var(--background);
+   color: var(--background);
    margin: 1;
    justify-content: center;
    align-items: center;
@@ -29,7 +58,7 @@ body {
     width: 100%;
     height: 100%;
     pointer-events: none;
-    color: black;
+    color: var(--ink);
 }
 
 #graph {
@@ -48,18 +77,18 @@ body {
 }
 
 audio{
-  color-scheme: light;
+  color-scheme: var(--audioScheme);
 }
 audio::-webkit-media-controls-enclosure{
-  background-color: #ffd60a;
+  background-color: var(--background);
   border-radius: 0;
 }
 audio::-webkit-media-controls-panel{
-  background-color: #ffd60a;
+  background-color: var(--background);
 }
 audio::-webkit-media-controls-current-time-display,
 audio::-webkit-media-controls-time-remaining-display{
-  color: black;
+  color: var(--text);
 }
 
 .domain { display: none; }
@@ -70,13 +99,14 @@ audio::-webkit-media-controls-time-remaining-display{
    gap: 4px 10px;
    align-items: center;
    margin-top: 12px;
-   color: black;
+   color: var(--text);
+   text-shadow: var(--textGlow);
    font-family: monospace;
    font-size: 13px;
 }
 
 #settings input[type = "range"] {
-   accent-color: black;
+   accent-color: var(--ink);
 }
 
 #settings input[type = "range"] {
@@ -87,7 +117,8 @@ audio::-webkit-media-controls-time-remaining-display{
 
 #settings input[type = "range"]::-webkit-slider-runnable-track {
    height: 2px;
-   background: black;
+   background: var(--ink);
+   box-shadow: var(--glow);
 }
 
 #settings input[type = "range"]::-webkit-slider-thumb {
@@ -95,19 +126,17 @@ audio::-webkit-media-controls-time-remaining-display{
    width: 14px;
    height: 14px;
    border-radius: 50%;
-   background: rgb(255, 214, 7);
-   border: 2px solid black;
+   background: var(--background);
+   border: 2px solid var(--ink);
    margin-top: -6px;
 }
 
 #settings input[type = "range"]::-webkit-slider-thumb:hover {
-   background:
-      radial-gradient(circle at 32% 30%, white 0 7%, transparent 0%),
-      radial-gradient(circle at 32% 30%, rgb(255, 255, 255), transparent 30%),
-               black;
-      border: 0.5px solid black;
+   background: var(--shine), var(--ink);
+   border: 0.5px solid var(--ink);
 }
-#looks {
+#looks,
+#themes {
    grid-column: 1 / -1;
    display: flex;
    flex-direction: row;
@@ -115,7 +144,8 @@ audio::-webkit-media-controls-time-remaining-display{
    gap: 24px;
 }
 
-#looks label {
+#looks label,
+#themes label {
    display: flex;
    align-items: center;
    gap: 8px;
@@ -128,17 +158,14 @@ audio::-webkit-media-controls-time-remaining-display{
    height: 14px;
    margin: 0;
    border-radius: 50%;
-   border: 2px solid black;
-   background: rgb(255, 214, 7);
+   border: 2px solid var(--ink);
+   background: var(--background);
    cursor: pointer;
 }
 
 #settings input[type = "radio"]:checked {
-   background:
-      radial-gradient(circle at 32% 30%, white 0 7%, transparent 0%),
-      radial-gradient(circle at 32% 30%, rgb(255, 255, 255), transparent 30%),
-      black;
-   border: 0.5px solid black;
+   background: var(--shine), var(--ink);
+   border: 0.5px solid var(--ink);
 }
 
 #settings select {
@@ -146,16 +173,21 @@ audio::-webkit-media-controls-time-remaining-display{
    justify-self: start;
    width: 180px;
    appearance: none;
-   background-color: black;
+   background-color: var(--menu);
    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E");
    background-repeat: no-repeat;
    background-position: right 10px center;
-   color: white;
+   color: var(--menuText);
    font-family: monospace;
    font-size: 13px;
-   border: none;
+   border: var(--menuBorder);
+   box-shadow: var(--glow);
    border-radius: 4px;
    padding: 4px 28px 4px 8px;
+}
+
+body.neon #settings select {
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2300ffff' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
 @media (max-width: 1100px) {
